@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <meta
+      name="description"
+      content="UniSpace makes it simple to find and reserve the campus spaces you need."
+    />
+    <title>UniSpace — Campus, made yours</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="2" />
+        <rect x="14" y="3" width="7" height="7" rx="2" />
+        <rect x="3" y="14" width="7" height="7" rx="2" />
+        <rect x="14" y="14" width="7" height="7" rx="2" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M5 21a7 7 0 0 1 14 0" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-8h.01" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="m4 7 8 6 8-6" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path
+          d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m15 0v-2a4 4 0 0 0-3-3.87M14 3.13a4 4 0 0 1 0 7.75"
+        />
+        <circle cx="10" cy="7" r="4" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
+        />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0" />
+      </symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24">
+        <path d="M10 17l5-5-5-5m5 5H3m9-9h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path
+          d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"
+        />
+      </symbol>
+    </svg>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Authentication views -->
+    <div id="auth-view" class="auth-view">
+      <section class="auth-art" aria-label="Campus community">
+        <a class="brand brand-light" href="#dashboard" data-page="dashboard" aria-label="UniSpace home"
+          ><span class="brand-mark"
+            ><svg><use href="#i-grid" /></svg></span
+          ><span>Uni<span class="brand-space">Space</span></span></a
+        >
+        <div class="auth-art-copy">
+          <span class="eyebrow eyebrow-light">YOUR CAMPUS, ON YOUR TERMS</span>
+          <h1>Make space<br />for what matters.</h1>
+          <p>Find your place to focus, collaborate, and recharge — all in one simple space.</p>
+        </div>
+        <div class="auth-art-footer">
+          <span class="mini-avatars"><i>J</i><i>A</i><i>M</i><i>+</i></span
+          ><span>Made for the whole campus community</span>
+        </div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-panel-top">
+          <a class="brand brand-dark" href="#dashboard" data-page="dashboard"
+            ><span class="brand-mark"
+              ><svg><use href="#i-grid" /></svg></span
+            ><span>Uni<span class="brand-space">Space</span></span></a
+          ><span class="auth-switch"
+            ><span id="auth-switch-copy">New to UniSpace?</span>
+            <button id="auth-switch-button" class="text-button" type="button">Create account</button></span
+          >
+        </div>
+        <div class="auth-form-wrap">
+          <div id="login-form-wrap">
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Sign in to UniSpace</h2>
+            <p class="muted auth-intro">Your campus is waiting. Pick up where you left off.</p>
+            <form method="post" id="login-form" class="form-stack" novalidate>
+              <label class="field-label" for="login-email">University email</label>
+              <div class="input-wrap">
+                <svg><use href="#i-mail" /></svg
+                ><input
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@university.edu"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <small role="alert" class="field-error" data-error-for="login-email"></small>
+              <div class="label-row">
+                <label class="field-label" for="login-password">Password</label
+                ><a class="text-button small" href="#" id="forgot-link">Forgot password?</a>
+              </div>
+              <div class="input-wrap">
+                <svg><use href="#i-user" /></svg
+                ><input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <small role="alert" class="field-error" data-error-for="login-password"></small>
+              <label class="check-row"
+                ><input type="checkbox" id="remember-me" /><span class="custom-check"></span
+                ><span>Remember my email on this device</span></label
+              >
+              <button class="button button-primary button-full" type="submit">
+                Sign in <svg><use href="#i-arrow" /></svg>
+              </button>
+              <p class="demo-note"><span id="connection" role="alert"></span></p>
+            </form>
+          </div>
+          <div id="register-form-wrap" hidden>
+            <span class="eyebrow">JOIN THE COMMUNITY</span>
+            <h2>Create your account</h2>
+            <p class="muted auth-intro">One account. Every space on campus.</p>
+            <form method="post" id="register-form" class="form-stack" novalidate>
+              <div class="field-pair">
+                <div>
+                  <label class="field-label" for="register-name">Full name</label
+                  ><input
+                    id="register-name"
+                    name="name"
+                    type="text"
+                    placeholder="Alex Morgan"
+                    autocomplete="name"
+                    required
+                  /><small role="alert" class="field-error" data-error-for="register-name"></small>
+                </div>
+                <div>
+                  <label class="field-label" for="register-id">Student / Staff ID</label
+                  ><input
+                    id="register-id"
+                    name="id"
+                    type="text"
+                    placeholder="e.g. 2401842"
+                    required
+                  /><small role="alert" class="field-error" data-error-for="register-id"></small>
+                </div>
+              </div>
+              <label class="field-label" for="register-email">University email</label>
+              <div class="input-wrap">
+                <svg><use href="#i-mail" /></svg
+                ><input
+                  id="register-email"
+                  name="email"
+                  type="email"
+                  placeholder="you@university.edu"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <small role="alert" class="field-error" data-error-for="register-email"></small>
+              <div class="field-pair">
+                <div>
+                  <label class="field-label" for="register-password">Password</label
+                  ><input
+                    id="register-password"
+                    name="password"
+                    type="password"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    required
+                  /><small role="alert" class="field-error" data-error-for="register-password"></small>
+                </div>
+                <div>
+                  <label class="field-label" for="register-confirm">Confirm password</label
+                  ><input
+                    id="register-confirm"
+                    name="confirm"
+                    type="password"
+                    placeholder="Repeat password"
+                    autocomplete="new-password"
+                    required
+                  /><small role="alert" class="field-error" data-error-for="register-confirm"></small>
+                </div>
+              </div>
+              <button class="button button-primary button-full" type="submit">
+                Create account <svg><use href="#i-arrow" /></svg>
+              </button>
+              <p class="demo-note">
+                By creating an account, you agree to follow campus booking guidelines.
+              </p>
+            </form>
+          </div>
+        </div>
+        <div class="auth-legal">© 2026 UniSpace <span>•</span> Built for campus life</div>
+      </section>
+    </div>
+
+    <!-- Main application shell -->
+    <div id="app-view" class="app-shell" hidden>
+      <aside class="sidebar" id="sidebar">
+        <a
+          class="brand brand-dark sidebar-brand"
+          href="#dashboard"
+          data-page="dashboard"
+          aria-label="UniSpace dashboard"
+          ><span class="brand-mark"
+            ><svg><use href="#i-grid" /></svg></span
+          ><span>Uni<span class="brand-space">Space</span></span></a
+        >
+        <div class="side-label">MENU</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#dashboard" data-page="dashboard"
+            ><svg><use href="#i-grid" /></svg><span>Dashboard</span></a
+          >
+          <a class="nav-link" href="#browse" data-page="browse"
+            ><svg><use href="#i-search" /></svg><span>Browse spaces</span
+            ><span class="nav-count" id="available-nav-count">8</span></a
+          >
+          <a class="nav-link" href="#reservations" data-page="reservations"
+            ><svg><use href="#i-calendar" /></svg><span>My reservations</span></a
+          >
+          <a class="nav-link" href="#profile" data-page="profile"
+            ><svg><use href="#i-user" /></svg><span>My profile</span></a
+          >
+          <div class="side-label side-label-spaced">DISCOVER</div>
+          <a class="nav-link" href="#about" data-page="about"
+            ><svg><use href="#i-info" /></svg><span>About UniSpace</span></a
+          >
+          <a class="nav-link" href="#contact" data-page="contact"
+            ><svg><use href="#i-mail" /></svg><span>Contact support</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon"
+              ><svg><use href="#i-spark" /></svg></span
+            ><strong>Need a hand?</strong>
+            <p>Our team is here if you need anything.</p>
+            <a href="#contact" data-page="contact"
+              >Get in touch <svg><use href="#i-arrow" /></svg
+            ></a>
+          </div>
+          <button class="user-mini" id="user-mini" type="button" data-page="profile">
+            <span class="avatar avatar-small" id="sidebar-avatar"></span
+            ><span class="user-mini-copy"
+              ><strong id="sidebar-name"></strong><small id="sidebar-role">Student account</small></span
+            ><svg class="user-chevron"><use href="#i-chevron" /></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button
+            class="icon-button mobile-menu"
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+          >
+            <svg><use href="#i-menu" /></svg>
+          </button>
+          <div class="breadcrumbs">
+            <span>UniSpace</span><svg><use href="#i-chevron" /></svg
+            ><strong id="breadcrumb-current">Dashboard</strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span
+            ><button
+              class="icon-button notification-button"
+              id="notification-button"
+              type="button"
+              aria-label="Notifications"
+            >
+              <svg><use href="#i-bell" /></svg><i></i></button
+            ><span class="topbar-divider"></span
+            ><button class="topbar-profile" data-page="profile" type="button">
+              <span class="avatar avatar-top" id="top-avatar"></span
+              ><span class="top-profile-name" id="top-profile-name"></span
+              ><svg><use href="#i-chevron" /></svg></button
+            ><button
+              class="logout-button"
+              id="logout-button"
+              type="button"
+              aria-label="Log out"
+              title="Log out"
+            >
+              <svg><use href="#i-logout" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <!-- Dashboard -->
+          <section class="page-section active" id="page-dashboard" data-title="Dashboard">
+            <div class="welcome-row">
+              <div>
+                <span class="eyebrow" id="dashboard-date"></span>
+                <h1>
+                  <span id="greeting">Welcome</span>, <span id="welcome-name"></span>
+                  <span class="wave">✦</span>
+                </h1>
+                <p class="muted">
+                  A little space can make a big difference. What are you working on today?
+                </p>
+              </div>
+              <button class="button button-primary" type="button" data-page="browse">
+                <svg><use href="#i-plus" /></svg> Book a space
+              </button>
+            </div>
+            <section class="hero-banner" aria-label="Find your focus">
+              <div class="hero-content">
+                <span class="hero-kicker"
+                  ><svg><use href="#i-spark" /></svg> YOUR CAMPUS, MADE YOURS</span
+                >
+                <h2>Find your focus.<br />Find your space.</h2>
+                <p>From quiet corners to big ideas, your next great moment starts here.</p>
+                <form class="hero-search" id="hero-search">
+                  <svg><use href="#i-search" /></svg
+                  ><input
+                    type="search"
+                    id="hero-search-input"
+                    placeholder="Try “study room” or “sports hall”"
+                    aria-label="Search facilities"
+                  /><button type="submit" aria-label="Search facilities">
+                    <svg><use href="#i-arrow" /></svg>
+                  </button>
+                </form>
+                <div class="hero-meta">
+                  <span
+                    ><i class="status-dot"></i> <b><span id="space-count">8</span> spaces</b> on
+                    campus</span
+                  ><span
+                    >Browse by
+                    <a href="#browse" data-page="browse"
+                      >category <svg><use href="#i-arrow" /></svg></a
+                  ></span>
+                </div>
+              </div>
+              <div class="hero-image" role="img" aria-label="Sunlit contemporary university library">
+                <span class="hero-image-chip"
+                  ><svg><use href="#i-pin" /></svg> NORTH CAMPUS</span
+                >
+              </div>
+            </section>
+            <div class="section-heading stats-heading">
+              <div>
+                <span class="eyebrow">YOUR CAMPUS AT A GLANCE</span>
+                <h2>A space for every plan</h2>
+              </div>
+              <a class="subtle-link" href="#reservations" data-page="reservations"
+                >View all reservations <svg><use href="#i-arrow" /></svg
+              ></a>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-lavender"
+                    ><svg><use href="#i-calendar" /></svg></span
+                  ><span class="stat-trend"><span class="trend-dot"></span> UPCOMING</span>
+                </div>
+                <div class="stat-value" id="upcoming-stat">0</div>
+                <div class="stat-name">Upcoming reservations</div>
+                <div class="stat-foot">
+                  <span class="muted">Your next booking is</span><strong id="next-booking-label"></strong>
+                </div>
+                <a
+                  class="card-arrow"
+                  href="#reservations"
+                  data-page="reservations"
+                  aria-label="View upcoming reservations"
+                  ><svg><use href="#i-arrow" /></svg
+                ></a>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-mint"
+                    ><svg><use href="#i-grid" /></svg></span
+                  ><span class="stat-trend trend-green"><span class="trend-dot"></span> TODAY</span>
+                </div>
+                <div class="stat-value">
+                  <span id="free-count">0</span><span class="stat-unit" id="total-count"></span>
+                </div>
+                <div class="stat-name">Spaces with a slot left today</div>
+                <div class="stat-foot">
+                  <span class="availability-bar"><i></i></span
+                  ><strong><span id="availability-info"></span></strong>
+                </div>
+                <a class="card-arrow" href="#browse" data-page="browse" aria-label="Browse available spaces"
+                  ><svg><use href="#i-arrow" /></svg
+                ></a>
+              </article>
+              <article class="stat-card stat-card-dark">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-dark"
+                    ><svg><use href="#i-heart" /></svg></span
+                  ><span class="stat-trend stat-trend-light"><span class="trend-dot"></span> FOR YOU</span>
+                </div>
+                <div class="stat-value" id="fav-count">0</div>
+                <div class="stat-name">Saved favourite spaces</div>
+                <div class="stat-foot"><span>Spaces you love, all in one place</span></div>
+                <a
+                  class="card-arrow card-arrow-light"
+                  href="#browse"
+                  data-page="browse"
+                  data-saved="yes"
+                  aria-label="Explore your favourite spaces"
+                  ><svg><use href="#i-arrow" /></svg
+                ></a>
+              </article>
+            </div>
+            <div class="dashboard-bottom">
+              <section class="content-card next-card">
+                <div class="card-heading">
+                  <div>
+                    <span class="eyebrow">COMING UP NEXT</span>
+                    <h3>Your next reservation</h3>
+                  </div>
+                  <a class="subtle-link" href="#reservations" data-page="reservations"
+                    >See all <svg><use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+                <div class="next-booking" id="next-booking-card"></div>
+              </section>
+              <section class="content-card discover-card">
+                <div class="discover-image" role="img" aria-label="Bright campus study room"></div>
+                <div class="discover-copy">
+                  <span class="eyebrow">A LITTLE INSPIRATION</span>
+                  <h3>Your next favourite<br />spot is out there.</h3>
+                  <p>Explore thoughtfully designed spaces across campus.</p>
+                  <a class="button button-outline" href="#browse" data-page="browse"
+                    >Explore spaces <svg><use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- Browse -->
+          <section class="page-section" id="page-browse" data-title="Browse spaces" hidden>
+            <div class="page-title-row">
+              <div>
+                <span class="eyebrow">FIND YOUR PLACE</span>
+                <h1>Browse spaces</h1>
+                <p class="muted">Thoughtfully made spaces, ready when you are.</p>
+              </div>
+              <div class="browse-count">
+                <strong id="browse-result-count">8 spaces</strong><span>across campus</span>
+              </div>
+            </div>
+            <div class="browse-tools">
+              <div class="browse-search input-wrap">
+                <svg><use href="#i-search" /></svg
+                ><input
+                  type="search"
+                  id="facility-search"
+                  placeholder="Search by name, building, or feature"
+                  aria-label="Search spaces"
+                /><kbd>Ctrl K</kbd>
+              </div>
+              <button class="filter-toggle" id="filter-toggle" type="button" aria-controls="filters-panel">
+                <svg><use href="#i-filter" /></svg> Filters <span id="filter-count" hidden>1</span>
+              </button>
+              <div class="sort-control">
+                <label for="sort-spaces">Sort by</label
+                ><select id="sort-spaces">
+                  <option value="recommended">Recommended</option>
+                  <option value="saved">Favourites only</option>
+                  <option value="capacity">Capacity</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </div>
+            </div>
+            <div class="browse-layout">
+              <aside class="filters-panel" id="filters-panel">
+                <div class="filter-panel-title">
+                  <strong>Filters</strong
+                  ><button id="clear-filters" class="text-button small" type="button">Clear all</button>
+                </div>
+                <fieldset class="filter-group">
+                  <legend>SPACE TYPE</legend>
+                  <label
+                    ><input type="radio" name="category" value="all" checked /><span
+                      class="radio-mark"
+                    ></span
+                    >All spaces <small>8</small></label
+                  ><label
+                    ><input type="radio" name="category" value="Academic" /><span class="radio-mark"></span
+                    >Academic <small>4</small></label
+                  ><label
+                    ><input type="radio" name="category" value="Sports" /><span class="radio-mark"></span
+                    >Sports <small>2</small></label
+                  ><label
+                    ><input type="radio" name="category" value="Recreation" /><span
+                      class="radio-mark"
+                    ></span
+                    >Recreation <small>2</small></label
+                  >
+                </fieldset>
+                <div class="filter-divider"></div>
+                <fieldset class="filter-group">
+                  <legend>CAPACITY</legend>
+                  <label
+                    ><input type="checkbox" name="capacity" value="small" /><span
+                      class="custom-check"
+                    ></span
+                    >Up to 6 people</label
+                  ><label
+                    ><input type="checkbox" name="capacity" value="medium" /><span
+                      class="custom-check"
+                    ></span
+                    >7–20 people</label
+                  ><label
+                    ><input type="checkbox" name="capacity" value="large" /><span
+                      class="custom-check"
+                    ></span
+                    >21+ people</label
+                  >
+                </fieldset>
+                <div class="filter-divider"></div>
+                <fieldset class="filter-group">
+                  <legend>AMENITIES</legend>
+                  <label
+                    ><input type="checkbox" name="amenity" value="whiteboard" /><span
+                      class="custom-check"
+                    ></span
+                    >Whiteboard</label
+                  ><label
+                    ><input type="checkbox" name="amenity" value="projector" /><span
+                      class="custom-check"
+                    ></span
+                    >Projector</label
+                  ><label
+                    ><input type="checkbox" name="amenity" value="accessible" /><span
+                      class="custom-check"
+                    ></span
+                    >Accessible</label
+                  >
+                </fieldset>
+                <div class="filter-note">
+                  <svg><use href="#i-spark" /></svg
+                  ><span>All spaces are cleaned and ready before every booking.</span>
+                </div>
+              </aside>
+              <div class="facility-grid" id="facility-grid"></div>
+              <div class="empty-state" id="browse-empty" hidden>
+                <span class="empty-illustration"
+                  ><svg><use href="#i-search" /></svg
+                ></span>
+                <h3>No spaces found</h3>
+                <p>Try adjusting your search or filters.</p>
+                <button class="button button-outline" id="empty-clear" type="button">Clear filters</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reservations -->
+          <section class="page-section" id="page-reservations" data-title="My reservations" hidden>
+            <div class="page-title-row">
+              <div>
+                <span class="eyebrow">YOUR CAMPUS CALENDAR</span>
+                <h1>My reservations</h1>
+                <p class="muted">Everything you’ve booked, all in one place.</p>
+              </div>
+              <button class="button button-primary" type="button" data-page="browse">
+                <svg><use href="#i-plus" /></svg> New reservation
+              </button>
+            </div>
+            <div class="reservation-summary">
+              <div>
+                <span class="summary-icon"
+                  ><svg><use href="#i-calendar" /></svg></span
+                ><span><strong id="reservation-total">0</strong><small>Total bookings</small></span>
+              </div>
+              <div>
+                <span class="summary-icon summary-icon-green"
+                  ><svg><use href="#i-check" /></svg></span
+                ><span><strong id="reservation-confirmed">0</strong><small>Upcoming</small></span>
+              </div>
+              <div>
+                <span class="summary-icon summary-icon-amber"
+                  ><svg><use href="#i-clock" /></svg></span
+                ><span><strong id="reservation-cancelled">0</strong><small>Cancelled</small></span>
+              </div>
+            </div>
+            <div class="reservation-toolbar">
+              <div class="tab-list" role="tablist" aria-label="Reservation status">
+                <button
+                  class="reservation-tab active"
+                  type="button"
+                  data-res-filter="upcoming"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Upcoming <span id="tab-upcoming-count">0</span></button
+                ><button
+                  class="reservation-tab"
+                  type="button"
+                  data-res-filter="past"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  History</button
+                ><button
+                  class="reservation-tab"
+                  type="button"
+                  data-res-filter="all"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  All bookings
+                </button>
+              </div>
+              <button class="sort-reservations" type="button" id="download-calendar">
+                <svg><use href="#i-calendar" /></svg> Add to calendar
+              </button>
+            </div>
+            <div class="reservation-list" id="reservation-list"></div>
+            <div class="empty-state reservation-empty" id="reservations-empty" hidden>
+              <span class="empty-illustration"
+                ><svg><use href="#i-calendar" /></svg
+              ></span>
+              <h3>No reservations here yet</h3>
+              <p>When you book a space, it’ll show up right here.</p>
+              <button class="button button-primary" type="button" data-page="browse">Find a space</button>
+            </div>
+          </section>
+
+          <!-- Profile -->
+          <section class="page-section" id="page-profile" data-title="My profile" hidden>
+            <div class="page-title-row">
+              <div>
+                <span class="eyebrow">YOUR ACCOUNT</span>
+                <h1>My profile</h1>
+                <p class="muted">A few details to make your campus experience yours.</p>
+              </div>
+            </div>
+            <div class="profile-layout">
+              <aside class="profile-summary">
+                <div class="profile-cover"></div>
+                <div class="profile-avatar-large" id="profile-avatar"></div>
+                <h2 id="profile-display-name"></h2>
+                <p id="profile-display-email"></p>
+                <span class="profile-badge"><span></span> Student account</span>
+                <div class="profile-id">
+                  <span>UNIVERSITY ID</span><strong id="profile-display-id"></strong>
+                </div>
+                <div class="profile-summary-foot">
+                  <svg><use href="#i-spark" /></svg
+                  ><span
+                    >Member since <strong><span id="joined"></span></strong
+                  ></span>
+                </div>
+              </aside>
+              <div class="profile-edit-card">
+                <div class="profile-card-head">
+                  <div>
+                    <span class="eyebrow">PERSONAL DETAILS</span>
+                    <h3>Edit your profile</h3>
+                  </div>
+                  <span class="secure-badge"
+                    ><svg><use href="#i-check" /></svg> Private & secure</span
+                  >
+                </div>
+                <form method="post" id="profile-form" novalidate>
+                  <div class="field-pair">
+                    <div>
+                      <label class="field-label" for="profile-name">Full name</label
+                      ><input id="profile-name" name="name" type="text" required />
+                    </div>
+                    <div>
+                      <label class="field-label" for="profile-id">Student / Staff ID</label
+                      ><input id="profile-id" name="id" type="text" required />
+                    </div>
+                  </div>
+                  <label class="field-label" for="profile-email">University email</label
+                  ><input id="profile-email" name="email" type="email" required />
+                  <div class="form-section-label">
+                    <strong>Change password</strong><span>Leave blank if you don’t want to change it.</span>
+                  </div>
+                  <div class="field-pair">
+                    <div>
+                      <label class="field-label" for="profile-password">New password</label
+                      ><input
+                        id="profile-password"
+                        name="password"
+                        type="password"
+                        placeholder="At least 8 characters"
+                        autocomplete="new-password"
+                      />
+                    </div>
+                    <div>
+                      <label class="field-label" for="profile-confirm">Confirm new password</label
+                      ><input
+                        id="profile-confirm"
+                        name="confirm"
+                        type="password"
+                        placeholder="Repeat new password"
+                        autocomplete="new-password"
+                      />
+                    </div>
+                  </div>
+                  <label class="field-label" for="profile-current"
+                    >Current password to confirm changes</label
+                  ><input
+                    id="profile-current"
+                    name="current"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                  /><small class="field-error" role="alert" id="profile-error"></small>
+                  <div class="profile-form-actions">
+                    <button class="button button-outline" type="reset">Discard changes</button
+                    ><button class="button button-primary" type="submit">
+                      Save changes <svg><use href="#i-arrow" /></svg>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- About -->
+          <section class="page-section" id="page-about" data-title="About UniSpace" hidden>
+            <section class="info-hero">
+              <div>
+                <span class="eyebrow eyebrow-light">A CAMPUS THAT WORKS FOR YOU</span>
+                <h1>Space to make<br />something happen.</h1>
+                <p>
+                  UniSpace brings every bookable campus space into one friendly place — so you can spend
+                  less time searching and more time doing.
+                </p>
+                <a href="#browse" class="button button-white" data-page="browse"
+                  >Find your space <svg><use href="#i-arrow" /></svg
+                ></a>
+              </div>
+              <div
+                class="info-hero-image"
+                role="img"
+                aria-label="Students collaborating in a bright university commons"
+              ></div>
+            </section>
+            <div class="about-values">
+              <div>
+                <span class="eyebrow">WHY UNISPACE</span>
+                <h2>Campus spaces,<br />without the guesswork.</h2>
+              </div>
+              <p>
+                Whether you’re preparing for finals, bringing a project to life, or looking for a place to
+                move, the right space changes everything. We make it easier to discover what’s open and
+                reserve it with confidence.
+              </p>
+            </div>
+            <div class="guideline-grid">
+              <article class="guideline-card">
+                <span class="guideline-number">01</span
+                ><span class="guideline-icon"
+                  ><svg><use href="#i-calendar" /></svg
+                ></span>
+                <h3>Book thoughtfully</h3>
+                <p>
+                  Reserve only the time you need. Cancel early if plans change, so someone else can use the
+                  space.
+                </p>
+              </article>
+              <article class="guideline-card">
+                <span class="guideline-number">02</span
+                ><span class="guideline-icon"
+                  ><svg><use href="#i-users" /></svg
+                ></span>
+                <h3>Leave it ready</h3>
+                <p>Take your belongings with you and leave the space just as welcoming as you found it.</p>
+              </article>
+              <article class="guideline-card">
+                <span class="guideline-number">03</span
+                ><span class="guideline-icon"
+                  ><svg><use href="#i-heart" /></svg
+                ></span>
+                <h3>Share the space</h3>
+                <p>
+                  Be kind to others nearby. Keep noise considerate and respect each facility’s capacity.
+                </p>
+              </article>
+            </div>
+            <div class="about-bottom">
+              <div class="about-bottom-mark">
+                <svg><use href="#i-grid" /></svg>
+              </div>
+              <div>
+                <strong>Made for your campus community.</strong>
+                <p>Questions about guidelines? We’re happy to help.</p>
+              </div>
+              <a class="subtle-link" href="#contact" data-page="contact"
+                >Talk to our team <svg><use href="#i-arrow" /></svg
+              ></a>
+            </div>
+          </section>
+
+          <!-- Contact -->
+          <section class="page-section" id="page-contact" data-title="Contact support" hidden>
+            <div class="page-title-row">
+              <div>
+                <span class="eyebrow">WE’RE ALL EARS</span>
+                <h1>How can we help?</h1>
+                <p class="muted">A question, an idea, a little feedback — send it our way.</p>
+              </div>
+            </div>
+            <div class="contact-layout">
+              <section class="contact-info">
+                <span class="eyebrow eyebrow-light">GET IN TOUCH</span>
+                <h2>Real people.<br />Ready to help.</h2>
+                <p>
+                  Our campus team is here to make sure everything runs smoothly. Use the form to draft an
+                  email to the campus team.
+                </p>
+                <div class="contact-detail">
+                  <span class="contact-detail-icon"
+                    ><svg><use href="#i-mail" /></svg></span
+                  ><span
+                    ><small>EMAIL US</small
+                    ><a href="mailto:spaces@university.edu.my">spaces@university.edu.my</a></span
+                  >
+                </div>
+                <div class="contact-detail">
+                  <span class="contact-detail-icon"
+                    ><svg><use href="#i-pin" /></svg></span
+                  ><span
+                    ><small>VISIT US</small
+                    ><strong>Student Services, North Campus<br />Building 4, Level 1</strong></span
+                  >
+                </div>
+                <div class="contact-detail">
+                  <span class="contact-detail-icon"
+                    ><svg><use href="#i-clock" /></svg></span
+                  ><span
+                    ><small>OFFICE HOURS</small
+                    ><strong>Monday – Friday<br />9:00 AM – 5:00 PM</strong></span
+                  >
+                </div>
+                <div class="contact-decoration"><span></span><span></span><span></span></div>
+              </section>
+              <section class="contact-form-card">
+                <div class="profile-card-head">
+                  <div>
+                    <span class="eyebrow">SEND A MESSAGE</span>
+                    <h3>Write to campus support</h3>
+                  </div>
+                </div>
+                <form id="contact-form" novalidate>
+                  <div class="field-pair">
+                    <div>
+                      <label class="field-label" for="contact-name">Your name</label
+                      ><input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        placeholder="Alex Morgan"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label class="field-label" for="contact-email">Email address</label
+                      ><input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        placeholder="you@university.edu"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <label class="field-label" for="contact-subject">What’s this about?</label
+                  ><select id="contact-subject" name="subject" required>
+                    <option value="" disabled selected>Choose a topic</option>
+                    <option>Booking help</option>
+                    <option>Facilities and amenities</option>
+                    <option>Account support</option>
+                    <option>Feedback or suggestion</option>
+                    <option>Something else</option></select
+                  ><label class="field-label" for="contact-message">Your message</label
+                  ><textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    placeholder="Tell us a little more..."
+                    required
+                  ></textarea>
+                  <div class="contact-form-footer">
+                    <span
+                      ><svg><use href="#i-clock" /></svg> Review your draft in your email app</span
+                    ><button class="button button-primary" type="submit">
+                      Open email app <svg><use href="#i-arrow" /></svg>
+                    </button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    </div>
+
+    <!-- Booking dialog -->
+    <dialog id="booking-dialog" class="booking-dialog" aria-labelledby="booking-title">
+      <form method="dialog">
+        <button class="icon-button modal-close" aria-label="Close booking dialog">
+          <span aria-hidden="true">×</span>
+        </button>
+      </form>
+      <div class="booking-modal-image" id="booking-modal-image"></div>
+      <div class="booking-modal-body">
+        <span class="eyebrow">MAKE IT YOURS</span>
+        <h2 id="booking-title">Book a space</h2>
+        <p class="muted" id="booking-facility-meta"></p>
+        <form id="booking-form" novalidate>
+          <label class="field-label" for="booking-date">Choose a date</label
+          ><input id="booking-date" type="date" required /><small
+            class="field-error"
+            data-error-for="booking-date"
+          ></small>
+          <div class="field-label slot-label">Pick a time <span>1 hour · Malaysia time</span></div>
+          <div
+            class="time-slots"
+            id="time-slots"
+            aria-live="polite"
+            role="group"
+            aria-label="Available time slots"
+          ></div>
+          <input type="hidden" id="booking-time" required /><small
+            class="field-error"
+            data-error-for="booking-time"
+          ></small
+          ><label class="field-label" for="booking-note"
+            >Anything we should know? <span class="optional-label">Optional</span></label
+          ><textarea
+            id="booking-note"
+            maxlength="300"
+            rows="2"
+            placeholder="Add a note for your booking"
+          ></textarea>
+          <div class="booking-summary-line">
+            <span
+              ><svg><use href="#i-clock" /></svg> Duration</span
+            ><strong>1 hour</strong>
+          </div>
+          <button class="button button-primary button-full" type="submit">
+            Confirm reservation <svg><use href="#i-arrow" /></svg>
+          </button>
+          <p class="modal-footnote">Grey times are booked or have already started.</p>
+        </form>
+      </div>
+    </dialog>
+
+    <noscript>Enable JavaScript to use UniSpace.</noscript>
+    <script src="app.js"></script>
+  </body>
+</html>
